@@ -19,9 +19,9 @@ def _equalize(gray):
     return lut[gray]
 
 
-def edge_detect(image):
+def edge_detect(image, min_thre=100, max_thre=200):
     gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
 
     equalized = _equalize(gray)
 
-    return canny.edge_detect(equalized, 100, 200)
+    return canny.edge_detect(equalized, min_thre, max_thre)
