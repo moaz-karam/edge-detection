@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+import algorithms.canny
 
 
 def add_salt_and_pepper(image, amount=0.02):
@@ -33,6 +34,6 @@ def edge_detect(image, amount=0.02, ksize=5, min_thre=100, max_thre=200):
 
     blurred = cv2.GaussianBlur(gray, (5, 5), 1.4)
 
-    edges = cv2.Canny(blurred, min_thre, max_thre)
+    edges = canny.edge_detect(blurred, min_thre, max_thre)
 
     return edges
